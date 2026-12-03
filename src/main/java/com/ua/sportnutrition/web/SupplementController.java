@@ -4,6 +4,7 @@ import com.ua.sportnutrition.service.SupplementService;
 import com.ua.sportnutrition.web.dto.SupplementCardDto;
 import com.ua.sportnutrition.web.dto.SupplementDetailDto;
 import com.ua.sportnutrition.web.dto.SupplementRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,13 +33,13 @@ public class SupplementController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public SupplementDetailDto create(@RequestBody SupplementRequest request) {
+    public SupplementDetailDto create(@Valid @RequestBody SupplementRequest request) {
         return supplementService.create(request);
     }
 
     @PutMapping("/{id}")
     public SupplementDetailDto update(@PathVariable Long id,
-                                      @RequestBody SupplementRequest request) {
+                                      @Valid @RequestBody SupplementRequest request) {
         return supplementService.update(id, request);
     }
 
