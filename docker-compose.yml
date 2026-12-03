@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sportnutrition-postgres
+    environment:
+      POSTGRES_DB: sportnutrition
+      POSTGRES_USER: sportnutrition
+      POSTGRES_PASSWORD: sportnutrition
+    ports:
+      - "5432:5432"
+    volumes:
+      - sportnutrition-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sportnutrition -d sportnutrition"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sportnutrition-postgres-data:

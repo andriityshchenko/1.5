@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-supplements.yaml
+  - include:
+      file: db/changelog/002-seed-supplements.yaml
+  - include:
+      file: db/changelog/003-supplement-insights.yaml

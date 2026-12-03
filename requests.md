@@ -1,55 +1,75 @@
-# Приклади запитів до API магазину спортивного харчування
+# Запити до SportNutrition API
 
-## 1. Перелік усіх добавок (картки)
+Підніміть PostgreSQL і застосунок:
 
-```bash
-curl http://localhost:8080/api/supplements
-```
+~~~powershell
+docker compose up -d
+.\mvnw.cmd spring-boot:run
+~~~
 
-## 2. Фільтр за категорією
+## Сторінка 1: page=0
 
-```bash
-curl "http://localhost:8080/api/supplements?category=Протеїн"
-curl "http://localhost:8080/api/supplements?category=Креатин"
-curl "http://localhost:8080/api/supplements?category=Амінокислоти"
-```
+~~~powershell
+curl.exe "http://localhost:8080/api/supplements/page?page=0&size=5&sort=price,asc"
+~~~
 
-## 3. Одна добавка з деталями
+Фрагмент відповіді:
 
-```bash
-curl http://localhost:8080/api/supplements/1
-curl http://localhost:8080/api/supplements/2
-curl http://localhost:8080/api/supplements/3
-```
+~~~json
+{
+  "content": [
+    {"id": 11, "name": "Vitamin D3 2000 IU", "brand": "NOW Foods", "price": 390.00, "imageUrl": null},
+    {"id": 5, "name": "Omega-3 Fish Oil", "brand": "NOW Foods", "price": 450.00, "imageUrl": null}
+  ],
+  "page": 0,
+  "size": 5,
+  "totalElements": 20,
+  "totalPages": 4
+}
+~~~
 
-## 4. Створити нову добавку (201 Created)
+## Сторінка 2: page=1
 
-```bash
-curl -i -X POST http://localhost:8080/api/supplements \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Casein Gold Standard","brand":"Optimum Nutrition","price":1950.00,"weightGrams":1820,"imageUrl":"/images/casein-gold.jpg","description":"Міцелярний казеїн для тривалого живлення м язів. Ідеальний перед сном.","category":"Протеїн","flavor":"Шоколад"}'
-```
+~~~powershell
+curl.exe "http://localhost:8080/api/supplements/page?page=1&size=5&sort=price,asc"
+~~~
 
-## 5. Оновити добавку (200 OK / 404 Not Found)
+Фрагмент відповіді:
 
-```bash
-curl -i -X PUT http://localhost:8080/api/supplements/1 \
-  -H "Content-Type: application/json" \
-  -d '{"name":"100% Whey Gold Standard","brand":"Optimum Nutrition","price":1999.00,"weightGrams":2270,"imageUrl":"/images/whey-gold.jpg","description":"Оновлений опис: преміальний сироватковий протеїн.","category":"Протеїн","flavor":"Ваніль"}'
-```
+~~~json
+{
+  "content": [
+    {"id": 2, "name": "Creatine Monohydrate", "brand": "Universal Nutrition", "price": 620.00, "imageUrl": null},
+    {"id": 19, "name": "L-Glutamine", "brand": "Scitec Nutrition", "price": 630.00, "imageUrl": null}
+  ],
+  "page": 1,
+  "size": 5,
+  "totalElements": 20,
+  "totalPages": 4
+}
+~~~
 
-## 6. Видалити добавку (204 No Content / 404 Not Found)
+## Фільтр за категорією
 
-```bash
-curl -i -X DELETE http://localhost:8080/api/supplements/3
-```
+~~~powershell
+curl.exe "http://localhost:8080/api/supplements/page?category=Протеїн&page=0&size=5&sort=price,desc"
+~~~
 
-## 7. Неіснуюча добавка → 404
+## VIEW і збережена функція
 
-```bash
-curl -i http://localhost:8080/api/supplements/999
-curl -i -X PUT http://localhost:8080/api/supplements/999 \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Тест","brand":"Тест","price":100.00,"weightGrams":100,"imageUrl":"/x.jpg","description":"Тест","category":"Тест","flavor":"Тест"}'
-curl -i -X DELETE http://localhost:8080/api/supplements/999
-```
+~~~powershell
+curl.exe "http://localhost:8080/api/supplements/insights/categories"
+curl.exe "http://localhost:8080/api/supplements/insights/count?category=Протеїн"
+~~~
+
+VIEW повертає кількість добавок і середню ціну для кожної категорії. Функція рахує кількість для заданої категорії без урахування регістру.
+
+## CRUD
+
+~~~powershell
+curl.exe "http://localhost:8080/api/supplements"
+curl.exe "http://localhost:8080/api/supplements/1"
+curl.exe -i -X POST "http://localhost:8080/api/supplements" -H "Content-Type: application/json" -d '{"name":"Casein Gold Standard","brand":"Optimum Nutrition","price":1950.00,"weightGrams":1820,"category":"Протеїн","flavor":"Шоколад"}'
+curl.exe -i -X PUT "http://localhost:8080/api/supplements/1" -H "Content-Type: application/json" -d '{"name":"100% Whey Gold Standard","brand":"Optimum Nutrition","price":1999.00,"weightGrams":2270,"category":"Протеїн","flavor":"Ваніль"}'
+curl.exe -i -X DELETE "http://localhost:8080/api/supplements/3"
+~~~

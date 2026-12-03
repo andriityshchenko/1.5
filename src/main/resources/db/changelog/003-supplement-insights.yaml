@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-supplement-insights
+      author: andrii
+      changes:
+        - createView:
+            viewName: supplement_category_summary
+            selectQuery: |
+              SELECT category, COUNT(*) AS supplement_count, AVG(price) AS average_price
+              FROM supplements
+              GROUP BY category
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE OR REPLACE FUNCTION count_supplements_by_category(category_filter text)
+              RETURNS bigint
+              LANGUAGE SQL
+              STABLE
+              AS $function$
+                  SELECT COUNT(*) FROM supplements
+                  WHERE LOWER(category) = LOWER(category_filter)
+              $function$;

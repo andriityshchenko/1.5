@@ -1,0 +1,185 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-supplements
+      author: andrii
+      changes:
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "100% Whey Gold Standard" }
+              - column: { name: brand, value: "Optimum Nutrition" }
+              - column: { name: price, valueNumeric: 1850.00 }
+              - column: { name: weight_grams, valueNumeric: 2270 }
+              - column: { name: category, value: "Протеїн" }
+              - column: { name: flavor, value: "Подвійний шоколад" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Creatine Monohydrate" }
+              - column: { name: brand, value: "Universal Nutrition" }
+              - column: { name: price, valueNumeric: 620.00 }
+              - column: { name: weight_grams, valueNumeric: 500 }
+              - column: { name: category, value: "Креатин" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "BCAA 2:1:1" }
+              - column: { name: brand, value: "MyProtein" }
+              - column: { name: price, valueNumeric: 780.00 }
+              - column: { name: weight_grams, valueNumeric: 500 }
+              - column: { name: category, value: "Амінокислоти" }
+              - column: { name: flavor, value: "Тропічний мікс" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Pre-Workout C4 Original" }
+              - column: { name: brand, value: "Cellucor" }
+              - column: { name: price, valueNumeric: 1120.00 }
+              - column: { name: weight_grams, valueNumeric: 390 }
+              - column: { name: category, value: "Передтренувальник" }
+              - column: { name: flavor, value: "Вишневий лимонад" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Omega-3 Fish Oil" }
+              - column: { name: brand, value: "NOW Foods" }
+              - column: { name: price, valueNumeric: 450.00 }
+              - column: { name: weight_grams, valueNumeric: 200 }
+              - column: { name: category, value: "Вітаміни та мінерали" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Gold Standard Casein" }
+              - column: { name: brand, value: "Optimum Nutrition" }
+              - column: { name: price, valueNumeric: 2100.00 }
+              - column: { name: weight_grams, valueNumeric: 1800 }
+              - column: { name: category, value: "Протеїн" }
+              - column: { name: flavor, value: "Ваніль" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Impact Whey Protein" }
+              - column: { name: brand, value: "MyProtein" }
+              - column: { name: price, valueNumeric: 1490.00 }
+              - column: { name: weight_grams, valueNumeric: 1000 }
+              - column: { name: category, value: "Протеїн" }
+              - column: { name: flavor, value: "Полуниця" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Micronized Creatine" }
+              - column: { name: brand, value: "Optimum Nutrition" }
+              - column: { name: price, valueNumeric: 890.00 }
+              - column: { name: weight_grams, valueNumeric: 317 }
+              - column: { name: category, value: "Креатин" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Gold Standard BCAA" }
+              - column: { name: brand, value: "Optimum Nutrition" }
+              - column: { name: price, valueNumeric: 1190.00 }
+              - column: { name: weight_grams, valueNumeric: 400 }
+              - column: { name: category, value: "Амінокислоти" }
+              - column: { name: flavor, value: "Фруктовий пунш" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "C4 Ultimate" }
+              - column: { name: brand, value: "Cellucor" }
+              - column: { name: price, valueNumeric: 1390.00 }
+              - column: { name: weight_grams, valueNumeric: 375 }
+              - column: { name: category, value: "Передтренувальник" }
+              - column: { name: flavor, value: "Блакитна малина" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Vitamin D3 2000 IU" }
+              - column: { name: brand, value: "NOW Foods" }
+              - column: { name: price, valueNumeric: 390.00 }
+              - column: { name: weight_grams, valueNumeric: 50 }
+              - column: { name: category, value: "Вітаміни та мінерали" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Whey Protein Isolate" }
+              - column: { name: brand, value: "Dymatize" }
+              - column: { name: price, valueNumeric: 1990.00 }
+              - column: { name: weight_grams, valueNumeric: 900 }
+              - column: { name: category, value: "Протеїн" }
+              - column: { name: flavor, value: "Шоколад" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Creatine Powder" }
+              - column: { name: brand, value: "MyProtein" }
+              - column: { name: price, valueNumeric: 540.00 }
+              - column: { name: weight_grams, valueNumeric: 250 }
+              - column: { name: category, value: "Креатин" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Essential Amino Energy" }
+              - column: { name: brand, value: "Optimum Nutrition" }
+              - column: { name: price, valueNumeric: 990.00 }
+              - column: { name: weight_grams, valueNumeric: 270 }
+              - column: { name: category, value: "Амінокислоти" }
+              - column: { name: flavor, value: "Апельсин" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Beta-Alanine" }
+              - column: { name: brand, value: "Scitec Nutrition" }
+              - column: { name: price, valueNumeric: 670.00 }
+              - column: { name: weight_grams, valueNumeric: 300 }
+              - column: { name: category, value: "Передтренувальник" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Magnesium Citrate" }
+              - column: { name: brand, value: "NOW Foods" }
+              - column: { name: price, valueNumeric: 510.00 }
+              - column: { name: weight_grams, valueNumeric: 227 }
+              - column: { name: category, value: "Вітаміни та мінерали" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Plant Protein Blend" }
+              - column: { name: brand, value: "MyProtein" }
+              - column: { name: price, valueNumeric: 1290.00 }
+              - column: { name: weight_grams, valueNumeric: 1000 }
+              - column: { name: category, value: "Протеїн" }
+              - column: { name: flavor, value: "Шоколад" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Electrolyte Powder" }
+              - column: { name: brand, value: "Applied Nutrition" }
+              - column: { name: price, valueNumeric: 720.00 }
+              - column: { name: weight_grams, valueNumeric: 250 }
+              - column: { name: category, value: "Вітаміни та мінерали" }
+              - column: { name: flavor, value: "Лимон" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "L-Glutamine" }
+              - column: { name: brand, value: "Scitec Nutrition" }
+              - column: { name: price, valueNumeric: 630.00 }
+              - column: { name: weight_grams, valueNumeric: 300 }
+              - column: { name: category, value: "Амінокислоти" }
+              - column: { name: flavor, value: "Без смаку" }
+        - insert:
+            tableName: supplements
+            columns:
+              - column: { name: name, value: "Zinc Picolinate" }
+              - column: { name: brand, value: "Solgar" }
+              - column: { name: price, valueNumeric: 580.00 }
+              - column: { name: weight_grams, valueNumeric: 30 }
+              - column: { name: category, value: "Вітаміни та мінерали" }
+              - column: { name: flavor, value: "Без смаку" }
